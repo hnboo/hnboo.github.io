@@ -1,0 +1,1525 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap');
+
+/* BASIC SETTINGS */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101a46;
+  color: white;
+  font-family: 'Pixelify Sans', monospace;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ALL SCREENS */
+
+.screen {
+  min-height: 100vh;
+  width: 100%;
+  padding: 50px 6%;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 40%, #344b9a, transparent 65%),
+    linear-gradient(180deg, #111b49, #1b2863);
+}
+
+/* SCREEN 1 - OPENING */
+
+#opening {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.game-title {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+}
+
+.small-title {
+  font-size: 16px;
+  letter-spacing: 4px;
+  color: #ffe18b;
+}
+
+.game-title h1 {
+  font-size: clamp(46px, 7vw, 100px);
+  color: #fff4c9;
+  line-height: 1.1;
+  text-shadow:
+    4px 4px 0 #5270bb,
+    8px 8px 0 #121c50;
+  margin: 25px 0 40px;
+}
+
+/* PIXEL DIALOGUE */
+
+.dialogue-box {
+  width: min(600px, 100%);
+  margin: 0 auto 35px;
+  padding: 25px;
+  background: #18265e;
+  border: 4px solid #ffe18b;
+  box-shadow:
+    6px 6px 0 #0b1035,
+    inset 0 0 0 4px #344a91;
+}
+
+.dialogue-box p {
+  margin: 10px 0;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+/* PIXEL BUTTON */
+
+.pixel-button {
+  border: 4px solid #ffffff;
+  background: #ffd56d;
+  color: #192251;
+  padding: 15px 35px;
+  font-size: 22px;
+  font-weight: 700;
+  box-shadow: 6px 6px 0 #0b1035;
+  transition: transform 0.15s;
+}
+
+.pixel-button:hover {
+  background: #ffeaa3;
+  transform: translateY(-4px);
+}
+
+.pixel-button:active {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0 #0b1035;
+}
+
+/* SCREEN 2 - WORLD MAP */
+
+#world-map {
+  text-align: center;
+}
+
+#world-map h2 {
+  color: #ffe18b;
+  font-size: clamp(35px, 5vw, 70px);
+  margin: 30px 0 10px;
+}
+
+#world-map > p {
+  font-size: 20px;
+  color: #e1e5ff;
+}
+
+.continent-map {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1100px;
+  margin: 60px auto;
+}
+
+.continent {
+  min-height: 190px;
+  padding: 22px;
+  border: 4px solid #8edcdd;
+  background: linear-gradient(145deg, #394c9f, #253575);
+  color: white;
+  box-shadow: 7px 7px 0 #0c143d;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.continent:hover {
+  transform: translateY(-10px);
+  background: linear-gradient(145deg, #6273c9, #364c9c);
+  border-color: #ffe18b;
+}
+
+.continent span {
+  display: block;
+  font-size: 16px;
+  color: #ffe18b;
+  margin-bottom: 15px;
+}
+
+.continent strong {
+  display: block;
+  font-size: clamp(16px, 2vw, 25px);
+}
+
+/* LOADING TRANSITION */
+
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #0c1439;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#loading-screen p {
+  color: #ffe18b;
+  font-size: 28px;
+  letter-spacing: 3px;
+}
+
+.loading-bar {
+  width: min(350px, 75vw);
+  height: 25px;
+  border: 4px solid #ffffff;
+  background: #25336b;
+  margin-top: 20px;
+}
+
+.loading-progress {
+  width: 0%;
+  height: 100%;
+  background: #ffd56d;
+}
+
+/* SCREEN 3 - WORLD DETAILS */
+
+#world-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 18px;
+}
+
+#world-title {
+  font-size: clamp(40px, 6vw, 78px);
+  color: #ffe18b;
+}
+
+#world-description {
+  font-size: 22px;
+  line-height: 1.8;
+  max-width: 680px;
+}
+
+#back-btn {
+  margin-top: 30px;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .continent-map {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .continent {
+    min-height: 140px;
+    padding: 12px;
+  }
+
+  .dialogue-box p {
+    font-size: 16px;
+  }
+
+  .pixel-button {
+    font-size: 18px;
+  }
+}
+
+/* WORLD MAP - IRREGULAR LAYOUT */
+
+@media (min-width: 701px) {
+
+  .continent-map {
+    display: block;
+    height: 580px;
+    max-width: 1100px;
+    position: relative;
+    margin: 30px auto;
+  }
+
+  .continent {
+    position: absolute;
+    width: 27%;
+    min-height: 160px;
+    clip-path: polygon(
+      12% 0%, 85% 4%, 100% 25%,
+      94% 82%, 76% 100%,
+      15% 95%, 0% 67%, 3% 20%
+    );
+  }
+
+  .continent:nth-child(1) {
+    left: 2%;
+    top: 12%;
+  }
+
+  .continent:nth-child(2) {
+    left: 36%;
+    top: 0%;
+  }
+
+  .continent:nth-child(3) {
+    right: 1%;
+    top: 15%;
+  }
+
+  .continent:nth-child(4) {
+    left: 4%;
+    top: 61%;
+  }
+
+  .continent:nth-child(5) {
+    left: 37%;
+    top: 50%;
+  }
+
+  .continent:nth-child(6) {
+    right: 0%;
+    top: 65%;
+  }
+}
+
+/* FINAL WORLD MAP IMAGE */
+
+#world-map {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.map-wrapper {
+  position: relative;
+  width: min(1400px, 96vw);
+  margin: auto;
+}
+
+.map-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+/* Transparent clickable areas */
+
+#world-map .map-hotspot {
+  position: absolute;
+  display: block;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  clip-path: none;
+  transform: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+#world-map .map-hotspot:hover {
+  background: rgba(255, 225, 139, 0.12);
+  outline: 2px dashed #ffe18b;
+  box-shadow: none;
+  transform: none;
+}
+
+#world-map .map-hotspot:focus-visible {
+  outline: 3px solid #ffffff;
+}
+
+/* Initial hotspot positions */
+
+#world-map .hotspot-rebirth {
+  left: 5%;
+  top: 17%;
+  width: 29%;
+  height: 31%;
+}
+
+#world-map .hotspot-divine {
+  left: 35%;
+  top: 8%;
+  width: 29%;
+  height: 30%;
+}
+
+#world-map .hotspot-parallel {
+  left: 69%;
+  top: 16%;
+  width: 27%;
+  height: 31%;
+}
+
+#world-map .hotspot-reincarnation {
+  left: 4%;
+  top: 53%;
+  width: 29%;
+  height: 34%;
+}
+
+#world-map .hotspot-nothingness {
+  left: 35%;
+  top: 52%;
+  width: 29%;
+  height: 33%;
+}
+
+#world-map .hotspot-data {
+  left: 69%;
+  top: 53%;
+  width: 27%;
+  height: 34%;
+}
+
+/* WORLD MAP SCREEN FIT */
+
+#world-map {
+  padding: 0;
+  min-height: 100vh;
+}
+
+.map-wrapper {
+  width: min(100vw, 177.78vh);
+  max-width: none;
+  margin: auto;
+}
+
+.map-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* REMOVE RECTANGLE HOVER EFFECT */
+
+#world-map .map-hotspot:hover {
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+  transform: none;
+}
+
+#world-map .map-hotspot {
+  cursor: pointer;
+}
+
+/* WORLD MAP INTERACTION */
+
+#world-map .map-hotspot {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#world-map .map-hotspot:hover {
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+}
+
+#world-map .map-hotspot:active {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.map-image {
+  image-rendering: pixelated;
+}
+
+/* WORLD EXPLORATION PAGE */
+
+#world-detail {
+  display: block;
+  padding: 0;
+  min-height: 100vh;
+  overflow: visible;
+}
+
+/* Navigation */
+
+.world-navigation {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 5%;
+  background: #111b49;
+  border-bottom: 3px solid #f8d47e;
+}
+
+.world-label {
+  font-size: 16px;
+  color: #ffe18b;
+}
+
+.world-navigation .pixel-button {
+  font-size: 14px;
+  padding: 10px 16px;
+  margin: 0;
+}
+
+/* Introduction */
+
+.world-intro {
+  min-height: 100vh;
+  padding: 65px 6% 45px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.world-intro h2 {
+  font-size: clamp(38px, 6vw, 76px);
+  color: #ffe18b;
+  margin: 20px 0 30px;
+}
+
+/* Artwork placeholder */
+
+.world-artwork {
+  width: min(900px, 100%);
+  aspect-ratio: 16 / 9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #30458e;
+  border: 5px solid #ffe18b;
+  box-shadow: 8px 8px 0 #0b1035;
+  margin-bottom: 30px;
+}
+
+.world-artwork span {
+  color: #d9e0ff;
+  font-size: 22px;
+}
+
+/* Game dialogue */
+
+.world-dialogue {
+  max-width: 850px;
+  width: 100%;
+  padding: 25px;
+  background: #18265e;
+  border: 4px solid #ffe18b;
+}
+
+.world-dialogue p {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.7;
+}
+
+.world-scroll-hint {
+  margin-top: 40px;
+  color: #ffe18b;
+  letter-spacing: 2px;
+  font-size: 15px;
+}
+
+/* Adventure log */
+
+.world-story {
+  min-height: 75vh;
+  padding: 90px max(8%, 24px);
+  background: #10183e;
+  border-top: 4px solid #ffe18b;
+}
+
+.world-story h3 {
+  color: #ffe18b;
+  font-size: clamp(30px, 5vw, 54px);
+}
+
+.world-story > p:not(.small-title) {
+  max-width: 800px;
+  font-size: 22px;
+  line-height: 1.9;
+  color: #e4e6ff;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+  .world-label {
+    font-size: 11px;
+  }
+
+  .world-navigation .pixel-button {
+    font-size: 11px;
+    padding: 8px;
+  }
+
+  .world-dialogue p,
+  .world-story > p:not(.small-title) {
+    font-size: 17px;
+  }
+}
+
+/* WORLD DETAIL TITLE FIX */
+
+#world-detail .world-intro {
+  padding-top: 45px;
+}
+
+#world-detail #world-title {
+  display: block;
+  font-size: clamp(40px, 6vw, 76px);
+  color: #ffe18b;
+  line-height: 1.2;
+  margin: 15px 0 30px;
+  text-align: center;
+}
+
+#world-detail .world-artwork {
+  width: min(900px, 100%);
+}
+
+/* =================================
+   OPENING - PIXEL GAME DESIGN
+================================= */
+
+/* Opening background */
+
+#opening {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      #344b98 0%,
+      #19285f 55%,
+      #10183f 100%
+    );
+}
+
+/* Keep title above roaming character */
+
+#opening .game-title {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 30px 0;
+}
+
+/* Small character walking around the screen */
+
+.roaming-character {
+  position: absolute;
+  z-index: 1;
+  top: 12%;
+  left: 5%;
+  width: 85px;
+  pointer-events: none;
+  animation: none;
+}
+
+.roaming-character img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+/* Character movement */
+
+
+@keyframes roamAround {
+  0% {
+    top: 3%;
+    left: 2%;
+  }
+
+  25% {
+    top: 3%;
+    left: calc(98% - 85px);
+  }
+
+  50% {
+    top: calc(97% - 140px);
+    left: calc(98% - 85px);
+  }
+
+  75% {
+    top: calc(97% - 140px);
+    left: 2%;
+  }
+
+  100% {
+    top: 3%;
+    left: 2%;
+  }
+}
+
+/* Three expression heads */
+
+.expression-gallery {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.expression-slot {
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.expression-slot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  transition: transform 0.2s;
+}
+
+.expression-slot img:hover {
+  transform: translateY(-6px);
+}
+
+/* Smaller screens */
+
+@media (max-width: 700px) {
+  .roaming-character {
+    width: 55px;
+  }
+
+  .expression-gallery {
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .expression-slot {
+    width: 65px;
+    height: 65px;
+  }
+
+  #opening .game-title h1 {
+    font-size: clamp(38px, 9vw, 70px);
+  }
+}
+
+/* TEMPORARY CHARACTER POSITION FIX */
+
+#opening .roaming-character {
+  position: absolute;
+  top: auto;
+  left: auto;
+  right: 3%;
+  bottom: 5%;
+  width: 65px;
+  z-index: 1;
+  animation: none;
+}
+
+#opening .game-title {
+  position: relative;
+  z-index: 2;
+}
+
+/* OPENING DIALOGUE LAYOUT FIX */
+
+#opening .opening-dialogue-area {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: min(820px, 90%);
+  margin: 25px auto 30px;
+}
+
+#opening .dialogue-face-box {
+  flex: 0 0 78px;
+  width: 78px;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #202d69;
+  border: 3px solid #ffe18b;
+  box-shadow: 4px 4px 0 #0b1035;
+}
+
+#opening .dialogue-face-box img {
+  display: block;
+  width: 68px;
+  height: 68px;
+  max-width: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+#opening .opening-dialogue-area .dialogue-box {
+  flex: 1;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#opening .dialogue-line {
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  #opening .opening-dialogue-area {
+    width: 96%;
+    gap: 10px;
+  }
+
+  #opening .dialogue-face-box {
+    flex-basis: 60px;
+    width: 60px;
+    height: 60px;
+  }
+
+  #opening .dialogue-face-box img {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+/* PIXEL CHARACTER WALK ANIMATION */
+
+#opening .roaming-character {
+  position: absolute;
+  top: auto;
+  left: auto;
+  right: 3%;
+  bottom: 5%;
+  width: 80px;
+  height: 80px;
+  z-index: 1;
+  animation: none;
+  pointer-events: none;
+}
+
+#opening .walk-sprite {
+  width: 80px;
+  height: 80px;
+
+  background-image:
+    url("../images/character-walk-ready.png");
+
+  background-repeat: no-repeat;
+  background-size: 320px 320px;
+
+  image-rendering: pixelated;
+
+  animation: spriteWalk 0.6s steps(4) infinite;
+}
+
+@keyframes spriteWalk {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: -320px 0;
+  }
+}
+
+/* ===================================
+   FOUR-DIRECTION CHARACTER WALK
+=================================== */
+
+/* Character moves around the screen */
+
+#opening .roaming-character {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: auto;
+  bottom: auto;
+
+  width: 80px;
+  height: 80px;
+
+  z-index: 0;
+  pointer-events: none;
+
+  animation: walkAroundScreen 32s linear infinite;
+}
+
+/* Walking frames + facing direction */
+
+#opening .walk-sprite {
+  width: 80px;
+  height: 80px;
+
+  background-image:
+    url("../images/character-walk-ready.png");
+
+  background-size: 320px 320px;
+  background-repeat: no-repeat;
+
+  image-rendering: pixelated;
+
+  animation:
+    spriteWalk 0.6s steps(4) infinite,
+    spriteDirection 32s linear infinite;
+}
+
+/* Four-frame walking cycle */
+
+@keyframes spriteWalk {
+  from {
+    background-position-x: 0;
+  }
+
+  to {
+    background-position-x: -320px;
+  }
+}
+
+/* Route around four edges */
+
+
+@keyframes walkAroundScreen {
+  0% {
+    top: 85px;
+    left: 8%;
+  }
+
+  25% {
+    top: 85px;
+    left: calc(92% - 80px);
+  }
+
+  50% {
+    top: calc(100% - 165px);
+    left: calc(92% - 80px);
+  }
+
+  75% {
+    top: calc(100% - 165px);
+    left: 8%;
+  }
+
+  100% {
+    top: 85px;
+    left: 8%;
+  }
+}
+
+/* Switch direction at each corner */
+
+@keyframes spriteDirection {
+  0%, 24.99% {
+    background-position-y: 0;
+  }
+
+  25%, 49.99% {
+    background-position-y: -80px;
+  }
+
+  50%, 74.99% {
+    background-position-y: -160px;
+  }
+
+  75%, 100% {
+    background-position-y: -240px;
+  }
+}
+
+/* OPENING PIXEL STARS */
+
+#opening::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  background: #ffe5a0;
+  z-index: 0;
+  pointer-events: none;
+
+  box-shadow:
+    8vw 12vh #ffe5a0,
+    17vw 28vh #9ebaff,
+    29vw 9vh #ffffff,
+    43vw 19vh #ffe5a0,
+    58vw 8vh #9ebaff,
+    72vw 22vh #ffffff,
+    89vw 11vh #ffe5a0,
+    95vw 38vh #9ebaff,
+    6vw 61vh #ffffff,
+    19vw 82vh #ffe5a0,
+    35vw 91vh #9ebaff,
+    63vw 86vh #ffffff,
+    82vw 77vh #ffe5a0,
+    94vw 93vh #9ebaff;
+}
+
+/* PIXEL MOON */
+
+#opening::after {
+  content: "";
+  position: absolute;
+  top: 9%;
+  right: 11%;
+  width: 52px;
+  height: 52px;
+
+  background: #ffe39a;
+  clip-path: polygon(
+    38% 0%, 60% 0%,
+    60% 12%, 74% 12%,
+    74% 26%, 86% 26%,
+    86% 74%, 74% 74%,
+    74% 86%, 60% 86%,
+    60% 100%, 38% 100%,
+    38% 86%, 24% 86%,
+    24% 74%, 12% 74%,
+    12% 26%, 24% 26%,
+    24% 12%, 38% 12%
+  );
+
+  box-shadow: 0 0 0 5px #f2c66f;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* OPENING PIXEL CLOUDS */
+
+#opening .opening-cloud {
+  position: absolute;
+  width: 150px;
+  height: 36px;
+  background: #738ed0;
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+
+  clip-path: polygon(
+    0% 55%, 15% 55%,
+    15% 30%, 30% 30%,
+    30% 0%, 60% 0%,
+    60% 25%, 80% 25%,
+    80% 55%, 100% 55%,
+    100% 100%, 0% 100%
+  );
+}
+
+#opening .cloud-left {
+  top: 25%;
+  left: 5%;
+  animation: cloudMoveLeft 12s ease-in-out infinite alternate;
+}
+
+#opening .cloud-right {
+  bottom: 18%;
+  right: 4%;
+  width: 200px;
+  opacity: 0.3;
+  animation: cloudMoveRight 15s ease-in-out infinite alternate;
+}
+
+@keyframes cloudMoveLeft {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(35px);
+  }
+}
+
+@keyframes cloudMoveRight {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-45px);
+  }
+}
+
+/* ============================
+   OPENING REDESIGN 01
+   CREAM PIXEL EDITORIAL
+============================ */
+
+/* New light background */
+
+#opening {
+  background: #F7F5ED;
+  color: #263267;
+  padding: 7% 9%;
+  min-height: 100vh;
+}
+
+/* Remove old stars and moon */
+
+#opening::before,
+#opening::after {
+  display: none;
+}
+
+/* Remove old blue clouds */
+
+#opening .opening-cloud {
+  display: none;
+}
+
+/* Main layout */
+
+#opening .game-title {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  column-gap: 7%;
+  row-gap: 20px;
+
+  align-items: center;
+  text-align: left;
+
+  max-width: 1220px;
+  width: 100%;
+  padding: 35px 0;
+}
+
+/* Small introduction */
+
+#opening .small-title {
+  grid-column: 1 / -1;
+
+  color: #46518B;
+  font-size: 13px;
+  letter-spacing: 3px;
+
+  margin: 0 0 12px;
+  text-align: left;
+}
+
+/* Main title */
+
+#opening .game-title h1 {
+  grid-column: 1;
+  grid-row: 2 / 4;
+
+  font-size: clamp(48px, 6vw, 96px);
+  line-height: 0.98;
+
+  color: #29346E;
+  text-shadow: 5px 5px 0 #D5DBF5;
+
+  max-width: 720px;
+  margin: 0;
+
+  overflow-wrap: normal;
+}
+
+/* Dialogue on the right */
+
+#opening .opening-dialogue-area {
+  grid-column: 2;
+  grid-row: 2;
+
+  width: 100%;
+  max-width: none;
+  margin: 0;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Portrait */
+
+#opening .dialogue-face-box {
+  background: #FFFFFF;
+  border: 3px solid #29346E;
+  box-shadow: 4px 4px 0 #CBD1E7;
+
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+}
+
+/* Dialogue box */
+
+#opening .opening-dialogue-area .dialogue-box {
+  background: #FFFFFF;
+
+  border: 3px solid #29346E;
+  box-shadow: 4px 4px 0 #CBD1E7;
+
+  min-height: 96px;
+  padding: 18px;
+
+  color: #263267;
+  text-align: left;
+}
+
+/* Dialogue typography */
+
+#opening .dialogue-line {
+  color: #263267;
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.5;
+}
+
+/* Enter button */
+
+#opening #enter-btn {
+  grid-column: 2;
+  grid-row: 3;
+
+  justify-self: stretch;
+
+  background: #F9D65E;
+  color: #263267;
+
+  border: 3px solid #29346E;
+  box-shadow: 5px 5px 0 #CBD1E7;
+
+  font-size: 22px;
+  padding: 17px 25px;
+}
+
+#opening #enter-btn:hover {
+  background: #F3A1AE;
+  transform: translateY(-3px);
+}
+
+/* Keep walking character */
+
+#opening .roaming-character {
+  z-index: 1;
+}
+
+/* Ensure central content is above character */
+
+#opening .game-title {
+  z-index: 2;
+}
+
+/* Smaller screens */
+
+@media (max-width: 800px) {
+  #opening {
+    padding: 70px 7%;
+  }
+
+  #opening .game-title {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 25px;
+  }
+
+  #opening .game-title h1 {
+    font-size: clamp(44px, 10vw, 75px);
+  }
+
+  #opening .opening-dialogue-area {
+    width: 100%;
+  }
+
+  #opening #enter-btn {
+    width: 100%;
+  }
+}
+
+/* ===================================
+   OPENING REDESIGN 02
+   EDITORIAL PIXEL GAME
+=================================== */
+
+/* Main opening layout */
+
+#opening {
+  background: #F7F5ED;
+  padding: 80px 9%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Top information label */
+
+#opening::before {
+  content: "WLB / 00     —     NEW GAME";
+  display: block;
+  position: absolute;
+  top: 35px;
+  left: 9%;
+  width: 82%;
+  height: 28px;
+  border-bottom: 2px solid #29346E;
+  color: #29346E;
+  background: transparent;
+  box-shadow: none;
+  font-size: 13px;
+  letter-spacing: 2px;
+  pointer-events: none;
+}
+
+/* Bottom information label */
+
+#opening::after {
+  content: "LIFE / DEATH / UNKNOWN                                      SCENE 00 — 06";
+  display: block;
+  position: absolute;
+  top: auto;
+  right: auto;
+  bottom: 30px;
+  left: 9%;
+  width: 82%;
+  height: 26px;
+  border-top: 2px solid #29346E;
+  padding-top: 12px;
+  color: #29346E;
+  background: transparent;
+  box-shadow: none;
+  font-size: 11px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Asymmetrical editorial grid */
+
+#opening .game-title {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  column-gap: 8%;
+  row-gap: 28px;
+  align-items: center;
+  width: 100%;
+  max-width: 1260px;
+  padding: 20px 0;
+}
+
+/* Small subtitle */
+
+#opening .small-title {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: #59648F;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+/* Main headline */
+
+#opening .game-title h1 {
+  position: relative;
+  grid-column: 1;
+  grid-row: 2 / 4;
+
+  font-size: clamp(55px, 5.7vw, 100px);
+  line-height: 1.03;
+  letter-spacing: -2px;
+  color: #29346E;
+  text-shadow: 4px 4px 0 #DDE1F1;
+
+  margin: 0;
+  padding: 45px 0;
+}
+
+/* Death notification above title */
+
+#opening .game-title h1::before {
+  content: "YOU DIED.";
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 7px 13px;
+  background: #F9D65E;
+  color: #29346E;
+  font-size: 15px;
+  letter-spacing: 1px;
+  line-height: 1.2;
+  text-shadow: none;
+  transform: rotate(-3deg);
+}
+
+/* Small detail below title */
+
+#opening .game-title h1::after {
+  content: "001 / THE UNKNOWN";
+  position: absolute;
+  bottom: 5px;
+  left: 4px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #747C9A;
+  text-shadow: none;
+}
+
+/* Character dialogue on right */
+
+#opening .opening-dialogue-area {
+  grid-column: 2;
+  grid-row: 2;
+  width: 100%;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Compact portrait */
+
+#opening .dialogue-face-box {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  background: #FFFFFF;
+  border: 2px solid #29346E;
+  box-shadow: 4px 4px 0 #DDE1F1;
+}
+
+#opening .dialogue-face-box img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+/* Lightweight dialogue */
+
+#opening .opening-dialogue-area .dialogue-box {
+  flex: 1;
+  min-width: 0;
+  min-height: 100px;
+  padding: 18px;
+  margin: 0;
+  background: #FFFFFF;
+  border: 2px solid #29346E;
+  box-shadow: 4px 4px 0 #DDE1F1;
+  text-align: left;
+}
+
+/* Smaller game-start button */
+
+#opening #enter-btn {
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: end;
+
+  width: 220px;
+  padding: 15px 22px;
+
+  background: #F9D65E;
+  border: 2px solid #29346E;
+  box-shadow: 5px 5px 0 #29346E;
+
+  color: #29346E;
+  font-size: 21px;
+}
+
+#opening #enter-btn:hover {
+  background: #F2A2AE;
+  transform: translate(-2px, -2px);
+}
+
+/* Responsive layout */
+
+@media (max-width: 850px) {
+  #opening {
+    padding: 90px 7%;
+  }
+
+  #opening .game-title {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 25px;
+  }
+
+  #opening .game-title h1 {
+    font-size: clamp(45px, 9vw, 76px);
+  }
+
+  #opening .opening-dialogue-area {
+    width: 100%;
+  }
+
+  #opening #enter-btn {
+    width: 200px;
+    align-self: flex-end;
+  }
+}
+
+/* FIX OPENING HEADER AND FOOTER */
+
+#opening::before,
+#opening::after {
+  clip-path: none;
+  transform: none;
+  animation: none;
+  border-radius: 0;
+  text-shadow: none;
+  text-align: left;
+  box-sizing: border-box;
+  display: block;
+  right: auto;
+  z-index: 3;
+}
+
+/* Top line */
+
+#opening::before {
+  content: "WLB / 00 — NEW GAME";
+  top: 28px;
+  bottom: auto;
+  left: 6%;
+  width: 88%;
+  height: 32px;
+  padding: 0 0 12px;
+  border: 0;
+  border-bottom: 2px solid #29346E;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* Bottom line */
+
+#opening::after {
+  content: "LIFE / DEATH / UNKNOWN";
+  top: auto;
+  bottom: 28px;
+  left: 6%;
+  width: 88%;
+  height: 32px;
+  padding: 12px 0 0;
+  border: 0;
+  border-top: 2px solid #29346E;
+  font-size: 12px;
+  letter-spacing: 1px;
+}

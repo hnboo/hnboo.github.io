@@ -1,0 +1,557 @@
+/* ==============================================
+   WHAT LIES BEYOND? — CLEAN STYLESHEET
+   Keep index.html and js/script.js unchanged.
+============================================== */
+
+/* Online font when available. Offline: installed font or fallback. */
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --cream: #f7f5ed;
+  --ink: #29346e;
+  --cobalt: #3446c1;
+  --yellow: #f9d65e;
+  --pink: #f2a2ae;
+  --paper: #ffffff;
+  --shadow: #dde1f1;
+  --night: #101a46;
+}
+
+/* 1. BASE */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--night);
+  color: var(--paper);
+  font-family: 'Pixelify Sans', 'Courier New', monospace;
+}
+
+button { font: inherit; cursor: pointer; }
+.hidden { display: none !important; }
+
+.screen {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* 2. OPENING — CREAM EDITORIAL PIXEL GAME */
+#opening {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px max(112px, 9%);
+  overflow: hidden;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+/* The header and footer are labels, not decorative moons/stars. */
+#opening::before,
+#opening::after {
+  position: absolute;
+  left: 6%;
+  width: 88%;
+  z-index: 3;
+  display: block;
+  height: 31px;
+  color: var(--ink);
+  font-size: 12px;
+  letter-spacing: 1px;
+  line-height: 1.1;
+  text-align: left;
+  pointer-events: none;
+  background: none;
+  box-shadow: none;
+  clip-path: none;
+  white-space: nowrap;
+}
+
+#opening::before {
+  content: 'WLB / 00 — NEW GAME';
+  top: 28px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--ink);
+}
+
+#opening::after {
+  content: 'LIFE / DEATH / UNKNOWN';
+  bottom: 28px;
+  padding-top: 10px;
+  border-top: 2px solid var(--ink);
+}
+
+/* Old blue geometric cloud elements remain in HTML but are hidden. */
+#opening .opening-cloud { display: none; }
+
+#opening .game-title {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  column-gap: clamp(35px, 6vw, 100px);
+  row-gap: 28px;
+  align-items: center;
+  width: 100%;
+  max-width: 1260px;
+  padding: 18px 0;
+  text-align: left;
+}
+
+#opening .small-title {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #59648f;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+#opening .game-title h1 {
+  position: relative;
+  grid-column: 1;
+  grid-row: 2 / 4;
+  max-width: 720px;
+  margin: 0;
+  padding: 45px 0 40px;
+  color: var(--ink);
+  font-size: clamp(48px, 5.7vw, 100px);
+  line-height: 1.03;
+  letter-spacing: -1px;
+  text-shadow: 4px 4px 0 var(--shadow);
+  overflow-wrap: normal;
+}
+
+#opening .game-title h1::before {
+  content: 'YOU DIED.';
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-block;
+  padding: 7px 13px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: 1px;
+  text-shadow: none;
+  transform: rotate(-3deg);
+}
+
+#opening .game-title h1::after {
+  content: '001 / THE UNKNOWN';
+  position: absolute;
+  bottom: 4px;
+  left: 3px;
+  color: #747c9a;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-shadow: none;
+}
+
+/* One expression portrait changes with each dialogue line. */
+#opening .opening-dialogue-area {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+}
+
+#opening .dialogue-face-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+
+#opening .dialogue-face-box img {
+  display: block;
+  width: 55px;
+  height: 55px;
+  max-width: none;
+  object-fit: contain;
+  object-position: center;
+  image-rendering: pixelated;
+}
+
+#opening .dialogue-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 100px;
+  width: auto;
+  margin: 0;
+  padding: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--shadow);
+  text-align: left;
+}
+
+#opening .dialogue-line {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(15px, 1.5vw, 20px);
+  line-height: 1.45;
+}
+
+.pixel-button {
+  padding: 12px 20px;
+  border: 2px solid var(--ink);
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: transform .15s, background-color .15s;
+}
+
+.pixel-button:hover {
+  background: var(--pink);
+  transform: translate(-2px, -2px);
+}
+
+.pixel-button:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+#opening #enter-btn {
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: end;
+  width: min(220px, 100%);
+  margin: 0;
+  padding: 15px 22px;
+  font-size: 21px;
+}
+
+/* 3. WALKING CHARACTER — SAFE OUTER TRACK
+   14–94 px from each side, away from central content.
+   Top track starts below the top label;
+   bottom track stays above the footer label.
+*/
+#opening .roaming-character {
+  position: absolute;
+  top: 84px;
+  left: 14px;
+  width: 80px;
+  height: 80px;
+  z-index: 1;
+  pointer-events: none;
+  animation: walkAroundScreen 32s linear infinite;
+}
+
+#opening .walk-sprite {
+  width: 80px;
+  height: 80px;
+  background-image: url('../images/character-walk-ready.png');
+  background-repeat: no-repeat;
+  background-size: 320px 320px;
+  image-rendering: pixelated;
+  animation:
+    spriteWalk .6s steps(4) infinite,
+    spriteDirection 32s linear infinite;
+}
+
+@keyframes spriteWalk {
+  from { background-position-x: 0; }
+  to   { background-position-x: -320px; }
+}
+
+@keyframes walkAroundScreen {
+  0%   { top: 84px;                  left: 14px; }
+  25%  { top: 84px;                  left: calc(100% - 94px); }
+  50%  { top: calc(100% - 164px);  left: calc(100% - 94px); }
+  75%  { top: calc(100% - 164px);  left: 14px; }
+  100% { top: 84px;                  left: 14px; }
+}
+
+/* Sprite rows: right, down, left, up. */
+@keyframes spriteDirection {
+  0%, 24.99%   { background-position-y: 0; }
+  25%, 49.99%  { background-position-y: -80px; }
+  50%, 74.99%  { background-position-y: -160px; }
+  75%, 100%   { background-position-y: -240px; }
+}
+
+/* 4. SIX WORLD MAP */
+#world-map {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 8px;
+  background: #151f50;
+}
+
+.map-wrapper {
+  position: relative;
+  width: min(calc(100vw - 16px), calc((100vh - 16px) * 1.77));
+  max-width: none;
+  margin: auto;
+}
+
+.map-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+/* Clickable zones are invisible; the image supplies the artwork. */
+#world-map .map-hotspot {
+  position: absolute;
+  display: block;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  clip-path: none;
+  appearance: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#world-map .map-hotspot:hover { background: transparent; }
+#world-map .map-hotspot:focus-visible {
+  outline: 2px dashed var(--yellow);
+  outline-offset: 2px;
+}
+
+#world-map .hotspot-rebirth       { left: 5%;  top: 17%; width: 29%; height: 31%; }
+#world-map .hotspot-divine        { left: 35%; top: 8%;  width: 29%; height: 30%; }
+#world-map .hotspot-parallel      { left: 69%; top: 16%; width: 27%; height: 31%; }
+#world-map .hotspot-reincarnation { left: 4%;  top: 53%; width: 29%; height: 34%; }
+#world-map .hotspot-nothingness   { left: 35%; top: 52%; width: 29%; height: 33%; }
+#world-map .hotspot-data          { left: 69%; top: 53%; width: 27%; height: 34%; }
+
+/* 5. LOADING TRANSITION */
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #0c1439;
+}
+
+#loading-screen p {
+  color: #ffe18b;
+  font-size: 28px;
+  letter-spacing: 3px;
+}
+
+.loading-bar {
+  width: min(350px, 75vw);
+  height: 25px;
+  margin-top: 20px;
+  background: #25336b;
+  border: 4px solid white;
+}
+
+.loading-progress {
+  width: 0%;
+  height: 100%;
+  background: #ffd56d;
+}
+
+/* 6. WORLD EXPLORATION */
+#world-detail {
+  display: block;
+  min-height: 100vh;
+  padding: 0;
+  overflow: visible;
+  background: #18265b;
+  color: white;
+}
+
+.world-navigation {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 5%;
+  background: #111b49;
+  border-bottom: 3px solid #f8d47e;
+}
+
+.world-label { color: #ffe18b; font-size: 16px; }
+
+.world-navigation .pixel-button {
+  margin: 0;
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+.world-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 45px 6% 50px;
+  text-align: center;
+}
+
+.world-intro .small-title {
+  color: #ffe18b;
+  font-size: 16px;
+  letter-spacing: 3px;
+}
+
+#world-detail #world-title {
+  display: block;
+  margin: 15px 0 30px;
+  color: #ffe18b;
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.world-artwork {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(900px, 100%);
+  aspect-ratio: 16 / 9;
+  margin-bottom: 30px;
+  background: #30458e;
+  border: 5px solid #ffe18b;
+  box-shadow: 8px 8px 0 #0b1035;
+}
+
+.world-artwork span { color: #d9e0ff; font-size: 22px; }
+
+.world-dialogue {
+  width: 100%;
+  max-width: 850px;
+  padding: 25px;
+  background: #18265e;
+  border: 4px solid #ffe18b;
+}
+
+.world-dialogue p,
+#world-description {
+  margin: 0;
+  color: #fff;
+  font-size: 22px;
+  line-height: 1.7;
+}
+
+.world-scroll-hint {
+  margin-top: 40px;
+  color: #ffe18b;
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+.world-story {
+  min-height: 75vh;
+  padding: 90px max(8%, 24px);
+  background: #10183e;
+  border-top: 4px solid #ffe18b;
+}
+
+.world-story .small-title { color: #ffe18b; }
+.world-story h3 {
+  color: #ffe18b;
+  font-size: clamp(30px, 5vw, 54px);
+}
+.world-story > p:not(.small-title) {
+  max-width: 800px;
+  color: #e4e6ff;
+  font-size: 22px;
+  line-height: 1.9;
+}
+
+/* 7. SMALLER WINDOWS — keep character away from text. */
+@media (max-width: 900px), (max-height: 690px) {
+  #opening {
+    min-height: 100vh;
+    padding: 110px 7% 100px;
+    overflow: visible;
+  }
+
+  #opening .game-title {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 25px;
+    padding: 12px 0;
+  }
+
+  #opening .game-title h1 {
+    font-size: clamp(44px, 9vw, 76px);
+    padding: 44px 0 38px;
+  }
+
+  #opening .opening-dialogue-area { width: 100%; }
+  #opening #enter-btn { width: min(220px, 100%); align-self: flex-end; }
+
+  /* In narrow/short windows, walking around the frame would cross content.
+     Keep the walking frames but stop positional movement. */
+  #opening .roaming-character {
+    animation: none;
+    top: 70px;
+    left: auto;
+    right: 10px;
+  }
+  #opening .walk-sprite {
+    background-position-y: 0;
+    animation: spriteWalk .6s steps(4) infinite;
+  }
+}
+
+@media (max-width: 700px) {
+  #opening::before,
+  #opening::after { font-size: 10px; }
+
+  #opening .dialogue-face-box {
+    flex-basis: 60px;
+    width: 60px;
+    height: 60px;
+  }
+
+  #opening .dialogue-face-box img { width: 48px; height: 48px; }
+  #opening .dialogue-box { min-height: 85px; padding: 12px; }
+  #opening .dialogue-line { font-size: 16px; }
+
+  .world-label { font-size: 11px; }
+  .world-navigation .pixel-button { font-size: 11px; padding: 8px; }
+  .world-dialogue p,
+  #world-description,
+  .world-story > p:not(.small-title) { font-size: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #opening .roaming-character { animation: none; }
+  #opening .walk-sprite { animation: none; }
+  .pixel-button { transition: none; }
+}
