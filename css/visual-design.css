@@ -1,0 +1,2079 @@
+
+/* ===================================
+   WHAT LIES BEYOND
+   VISUAL DESIGN — OPENING
+=================================== */
+
+/* 01. Opening background */
+
+#opening {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 125px 7% 115px;
+  background: #F7F5ED;
+  color: #29346E;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Remove previous conflicting decorations */
+
+#opening::before,
+#opening::after {
+  display: none !important;
+  content: none !important;
+}
+
+#opening .opening-cloud {
+  display: none !important;
+}
+
+/* 02. Editorial grid */
+
+#opening .game-title {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.35fr)
+    minmax(285px, .7fr);
+  grid-template-areas:
+    "intro intro"
+    "title dialogue"
+    "title enter";
+  align-items: center;
+  column-gap: clamp(28px, 5vw, 85px);
+  row-gap: 20px;
+  width: 100%;
+  max-width: 1260px;
+  padding: 0;
+  text-align: left;
+}
+
+/* 03. Top editorial information */
+
+#opening .game-title::before {
+  content: "WLB — ISSUE 00     /     AFTERLIFE ATLAS";
+  position: absolute;
+  top: -75px;
+  left: 0;
+  right: 0;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #29346E;
+  font-size: 12px;
+  letter-spacing: 1.3px;
+  color: #29346E;
+}
+
+/* 04. Bottom information */
+
+#opening .game-title::after {
+  content: "LIFE / DEATH / UNKNOWN                          00 — 06";
+  position: absolute;
+  bottom: -78px;
+  left: 0;
+  right: 0;
+  padding-top: 15px;
+  border-top: 2px solid #29346E;
+  color: #29346E;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* 05. Intro caption */
+
+#opening .small-title {
+  grid-area: intro;
+  color: #58648C;
+  font-size: 13px;
+  letter-spacing: 3px;
+  margin: 0 0 6px;
+  text-align: left;
+}
+
+/* 06. Main title */
+
+#opening .game-title h1 {
+  grid-area: title;
+  position: relative;
+  width: 100%;
+  max-width: 790px;
+  margin: 0;
+  padding: 50px 0 57px;
+
+  font-size: clamp(55px, 6.5vw, 108px);
+  line-height: .96;
+  letter-spacing: -2px;
+  font-weight: 700;
+
+  color: #29346E;
+  text-shadow: 5px 5px 0 #D8DFF2;
+  text-align: left;
+  overflow-wrap: normal;
+}
+
+/* Yellow statement */
+
+#opening .game-title h1::before {
+  content: "YOU DIED. / NEW GAME";
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 8px 12px;
+  background: #F9D65E;
+  color: #29346E;
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: 1px;
+  text-shadow: none;
+  transform: rotate(-2deg);
+}
+
+/* Small conceptual sentence */
+
+#opening .game-title h1::after {
+  content: "SIX POSSIBLE WORLDS. ONE IMPOSSIBLE QUESTION.";
+  position: absolute;
+  bottom: 5px;
+  left: 2px;
+  color: #59648C;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 1px;
+  text-shadow: none;
+}
+
+/* 07. Expression and dialogue */
+
+#opening .opening-dialogue-area {
+  grid-area: dialogue;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  align-self: end;
+  gap: 12px;
+
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+#opening .dialogue-face-box {
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  background: #E4E9F7;
+  border: 3px solid #29346E;
+  box-shadow: 4px 4px 0 #C9D2EE;
+}
+
+#opening .dialogue-face-box img {
+  width: 66px;
+  height: 66px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+#opening .opening-dialogue-area .dialogue-box {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  min-height: 95px;
+  margin: 0;
+  padding: 16px 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  background: #FFFFFF;
+  border: 3px solid #29346E;
+  box-shadow: 4px 4px 0 #C9D2EE;
+  text-align: left;
+}
+
+#opening .dialogue-line {
+  margin: 0;
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.45;
+  color: #29346E;
+  text-align: left;
+}
+
+/* 08. Enter interaction */
+
+#opening #enter-btn {
+  grid-area: enter;
+  justify-self: end;
+  align-self: start;
+
+  width: 220px;
+  max-width: 100%;
+  padding: 14px 22px;
+
+  background: #F9D65E;
+  color: #29346E;
+  border: 3px solid #29346E;
+  box-shadow: 5px 5px 0 #29346E;
+
+  font-size: 21px;
+  font-weight: 700;
+  transition:
+    background .15s steps(2),
+    transform .15s steps(2);
+}
+
+#opening #enter-btn:hover {
+  background: #F2A2AE;
+  transform: translate(-2px, -2px);
+}
+
+/* 09. Keep sprite on the outer edge */
+
+#opening .roaming-character {
+  position: absolute;
+  z-index: 1;
+  top: 76px;
+  left: 24px;
+  right: auto;
+  bottom: auto;
+  width: 80px;
+  height: 80px;
+  pointer-events: none;
+  animation: walkAroundScreen 32s linear infinite;
+}
+
+@keyframes walkAroundScreen {
+  0% {
+    top: 76px;
+    left: 24px;
+  }
+  25% {
+    top: 76px;
+    left: calc(100% - 104px);
+  }
+  50% {
+    top: calc(100% - 160px);
+    left: calc(100% - 104px);
+  }
+  75% {
+    top: calc(100% - 160px);
+    left: 24px;
+  }
+  100% {
+    top: 76px;
+    left: 24px;
+  }
+}
+
+/* 10. Smaller screens */
+
+@media (max-width: 850px) {
+  #opening {
+    padding: 125px 7% 110px;
+  }
+
+  #opening .game-title {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+  }
+
+  #opening .game-title h1 {
+    font-size: clamp(45px, 9vw, 76px);
+    padding: 45px 0 55px;
+  }
+
+  #opening .opening-dialogue-area {
+    width: 100%;
+  }
+
+  #opening #enter-btn {
+    width: 210px;
+    align-self: flex-end;
+  }
+
+  #opening .game-title::before,
+  #opening .game-title::after {
+    font-size: 10px;
+    letter-spacing: .3px;
+  }
+
+  #opening .roaming-character {
+    display: none;
+  }
+}
+
+/* FIX — CHARACTER LAYER AND WALKING PATH */
+
+#opening .roaming-character {
+  z-index: 10 !important;
+  animation: openingSafeWalk 32s linear infinite !important;
+}
+
+/* Keep the character near the outer screen edges */
+
+@keyframes openingSafeWalk {
+  0% {
+    top: 6px;
+    left: 6px;
+  }
+
+  25% {
+    top: 6px;
+    left: calc(100% - 86px);
+  }
+
+  50% {
+    top: calc(100% - 86px);
+    left: calc(100% - 86px);
+  }
+
+  75% {
+    top: calc(100% - 86px);
+    left: 6px;
+  }
+
+  100% {
+    top: 6px;
+    left: 6px;
+  }
+}
+
+/* Smaller desktop windows */
+
+@media (min-width: 851px) and (max-width: 1100px) {
+  #opening .roaming-character {
+    transform: scale(0.7);
+    transform-origin: top left;
+  }
+}
+
+/* ==========================================
+   WORLD 01 — REBIRTH
+   PIXEL HANDHELD / NEW DESIGN
+========================================== */
+
+/* PAGE */
+
+#world-detail:has(.rb-active) .world-intro {
+  display: grid;
+  grid-template-columns: minmax(130px, 1.3fr) minmax(0, 8fr);
+  column-gap: 32px;
+  align-items: start;
+
+  padding: 95px 5% 100px;
+  background: #F7F5ED;
+  color: #29346E;
+  text-align: left;
+  overflow: visible;
+}
+
+#world-detail:has(.rb-active)
+.world-intro > .small-title {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin: 0 0 18px;
+  color: #53618E;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+#world-detail:has(.rb-active) #world-title {
+  grid-column: 1 / -1;
+  grid-row: 2;
+
+  margin: 0 0 50px;
+  color: #29346E;
+  font-size: clamp(62px, 8.5vw, 126px);
+  line-height: 1;
+  letter-spacing: -.04em;
+  text-align: left;
+  text-shadow: 5px 5px 0 #DCE2F2;
+}
+
+/* LEFT EDITORIAL TEXT */
+
+#world-detail:has(.rb-active)
+.world-intro::before {
+  content: "LIFE_01\A ENDED.\A\A BUT THE\A MEMORY\A REMAINS.";
+
+  white-space: pre-line;
+  grid-column: 1;
+  grid-row: 3;
+  align-self: center;
+
+  padding-left: 13px;
+  border-left: 5px solid #F2A2AE;
+
+  color: #29346E;
+  font-size: clamp(15px, 1.7vw, 24px);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* ==========================================
+   ACTUAL HORIZONTAL HANDHELD BODY
+========================================== */
+
+#world-detail:has(.rb-active)
+.world-artwork.rb-active {
+  --control-width: clamp(160px, 21%, 215px);
+
+  grid-column: 2;
+  grid-row: 3;
+
+  position: relative;
+  box-sizing: border-box;
+  display: block;
+
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+
+  margin: 0;
+  padding:
+    48px
+    calc(var(--control-width) + 30px)
+    45px
+    23px;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #6179AA 0 6px,
+      transparent 6px 16px
+    ) right 24px bottom 17px / 110px 10px no-repeat,
+
+    linear-gradient(
+      145deg,
+      #E5EAF8 0%,
+      #BCCAE5 32%,
+      #91A6D1 72%,
+      #768DBF 100%
+    );
+
+  border: 7px solid #29346E;
+  border-radius: 38px 56px 86px 39px;
+
+  box-shadow:
+    inset 0 0 0 5px #EFF2FC,
+    inset -11px -12px 0 #6B82B5,
+    12px 12px 0 #29346E,
+    19px 19px 0 #DAE0EF;
+
+  overflow: visible;
+}
+
+/* EXISTING GAME, NO HTML CHANGES */
+
+#world-detail:has(.rb-active) .rb-game {
+  position: relative;
+  z-index: 1;
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+
+  background: #101936;
+  border: 7px solid #29346E;
+  box-shadow:
+    0 0 0 4px #F2F4FC,
+    6px 7px 0 #657BAC;
+}
+
+/* MACHINE LABEL */
+
+#world-detail:has(.rb-active) .rb-game::before {
+  content: "WLB / MEMORY POCKET_001";
+
+  position: absolute;
+  top: -38px;
+  left: 0;
+
+  color: #29346E;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* SCREEN FOOT LABEL */
+
+#world-detail:has(.rb-active) .rb-game::after {
+  content: "● POWER ON      /      RE:START SYSTEM";
+
+  position: absolute;
+  bottom: -34px;
+  left: 0;
+
+  color: #29346E;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+#world-detail:has(.rb-active) .rb-stage {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+#world-detail:has(.rb-active) .rb-dialogue {
+  padding: 16px 17px 18px;
+  border-top: 4px solid #F9D65E;
+  background: #101936;
+}
+
+#world-detail:has(.rb-active) .rb-text {
+  min-height: 48px;
+  font-size: clamp(16px, 1.65vw, 21px);
+}
+
+#world-detail:has(.rb-active) .rb-option {
+  font-size: clamp(14px, 1.35vw, 18px);
+  padding: 9px 12px;
+}
+
+#world-detail:has(.rb-active) .rb-bottom {
+  font-size: 11px;
+}
+
+/* ==========================================
+   PHYSICAL CROSS D-PAD
+========================================== */
+
+#world-detail:has(.rb-active)
+.world-artwork.rb-active::before {
+  content: "";
+
+  position: absolute;
+  z-index: 2;
+
+  right: calc(var(--control-width) / 2 - 39px);
+  top: 18%;
+
+  width: 108px;
+  height: 108px;
+
+  background:
+    linear-gradient(
+      #6078A9,
+      #6078A9
+    ) center / 17px 17px no-repeat,
+
+    linear-gradient(
+      145deg,
+      #50699E,
+      #192653 75%
+    );
+
+  clip-path: polygon(
+    34% 0,
+    66% 0,
+    66% 34%,
+    100% 34%,
+    100% 66%,
+    66% 66%,
+    66% 100%,
+    34% 100%,
+    34% 66%,
+    0 66%,
+    0 34%,
+    34% 34%
+  );
+
+  filter: drop-shadow(5px 6px 0 #526B9E);
+  pointer-events: none;
+}
+
+/* ==========================================
+   TWO SEPARATE PIXEL BUTTONS
+========================================== */
+
+#world-detail:has(.rb-active)
+.world-artwork.rb-active::after {
+  content: "B   /   A";
+
+  position: absolute;
+  z-index: 2;
+
+  right: calc(var(--control-width) / 2 - 60px);
+  top: 54%;
+
+  box-sizing: border-box;
+  width: 150px;
+  height: 122px;
+
+  padding-top: 98px;
+  color: #29346E;
+  font: 700 12px/1 monospace;
+  text-align: center;
+
+  background:
+    /* Pink button highlight */
+    linear-gradient(#FFDCE5, #FFDCE5)
+      18px 36px / 30px 30px no-repeat,
+
+    /* Pink button */
+    linear-gradient(#F2A2AE, #F2A2AE)
+      12px 30px / 43px 43px no-repeat,
+
+    /* Pink button shadow */
+    linear-gradient(#29346E, #29346E)
+      6px 24px / 55px 55px no-repeat,
+
+    /* Yellow button highlight */
+    linear-gradient(#FFF3BC, #FFF3BC)
+      94px 13px / 30px 30px no-repeat,
+
+    /* Yellow button */
+    linear-gradient(#F9D65E, #F9D65E)
+      88px 7px / 43px 43px no-repeat,
+
+    /* Yellow button shadow */
+    linear-gradient(#29346E, #29346E)
+      82px 1px / 55px 55px no-repeat;
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   EDITORIAL FOOTER TEXT
+========================================== */
+
+#world-detail:has(.rb-active)
+#world-description {
+  grid-column: 1;
+  grid-row: 4;
+
+  margin-top: 28px;
+  color: #52618E;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+#world-detail:has(.rb-active)
+.world-intro::after {
+  content:
+    "RESTART THE LIFE.\A NOT THE MEMORY.";
+
+  white-space: pre-line;
+
+  grid-column: 2;
+  grid-row: 4;
+  justify-self: end;
+
+  margin-top: 35px;
+  padding: 14px 21px;
+
+  background: #F2A2AE;
+  color: #29346E;
+  font-size: clamp(19px, 2.4vw, 30px);
+  font-weight: 700;
+  line-height: 1.2;
+
+  transform: rotate(-2deg);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1050px) {
+
+  #world-detail:has(.rb-active) .world-intro {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 88px 5% 80px;
+  }
+
+  #world-detail:has(.rb-active)
+  .world-intro::before {
+    grid-column: 1;
+    grid-row: 3;
+    margin-bottom: 26px;
+  }
+
+  #world-detail:has(.rb-active)
+  .world-artwork.rb-active {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  #world-detail:has(.rb-active)
+  #world-description {
+    grid-column: 1;
+    grid-row: 5;
+  }
+
+  #world-detail:has(.rb-active)
+  .world-intro::after {
+    grid-column: 1;
+    grid-row: 6;
+  }
+}
+
+@media (max-width: 680px) {
+
+  #world-detail:has(.rb-active) #world-title {
+    font-size: clamp(48px, 11vw, 78px);
+  }
+
+  #world-detail:has(.rb-active)
+  .world-artwork.rb-active {
+    padding: 43px 12px 170px;
+    border-width: 5px;
+    border-radius: 22px 28px 43px 22px;
+    box-shadow: 7px 8px 0 #29346E;
+  }
+
+  #world-detail:has(.rb-active) .rb-game {
+    border-width: 4px;
+  }
+
+  #world-detail:has(.rb-active)
+  .rb-game::before {
+    top: -32px;
+    font-size: 10px;
+  }
+
+  #world-detail:has(.rb-active)
+  .rb-game::after {
+    bottom: -32px;
+    font-size: 9px;
+  }
+
+  #world-detail:has(.rb-active)
+  .world-artwork.rb-active::before {
+    top: auto;
+    bottom: 30px;
+    left: 12%;
+    right: auto;
+
+    width: 90px;
+    height: 90px;
+  }
+
+  #world-detail:has(.rb-active)
+  .world-artwork.rb-active::after {
+    top: auto;
+    bottom: 18px;
+    right: 8%;
+  }
+
+  #world-detail:has(.rb-active) .rb-dialogue {
+    padding: 13px;
+  }
+
+  #world-detail:has(.rb-active) .rb-text {
+    font-size: 16px;
+  }
+}
+
+/* ============================================
+   PROLOGUE 00 / BELIEF AND THE UNKNOWN
+============================================ */
+
+body.bp-modal-open {
+  overflow: hidden !important;
+}
+
+#belief-prologue {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #F7F5ED;
+  color: #29346E;
+  font-family: 'Pixelify Sans', 'Courier New', monospace;
+  scroll-behavior: auto;
+}
+
+#belief-prologue,
+#belief-prologue * {
+  box-sizing: border-box;
+}
+
+#belief-prologue .bp-track {
+  height: 290vh;
+  min-height: 2000px;
+}
+
+#belief-prologue .bp-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 500px;
+  overflow: hidden;
+  background: #F7F5ED;
+}
+
+/* TOP AND BOTTOM NAVIGATION */
+
+#belief-prologue .bp-top,
+#belief-prologue .bp-bottom {
+  position: absolute;
+  left: 5.5%;
+  right: 5.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+#belief-prologue .bp-top {
+  top: 24px;
+  height: 35px;
+  border-bottom: 2px solid #29346E;
+  padding-bottom: 11px;
+}
+
+#belief-prologue .bp-top b {
+  color: #F2A2AE;
+}
+
+#belief-prologue .bp-bottom {
+  bottom: 24px;
+  height: 36px;
+  border-top: 2px solid #29346E;
+  padding-top: 12px;
+}
+
+#belief-prologue .bp-bar {
+  width: 16%;
+  height: 7px;
+  border: 2px solid #29346E;
+  margin-left: auto;
+  margin-right: 20px;
+}
+
+#belief-prologue .bp-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #F2A2AE;
+}
+
+#belief-prologue button.bp-skip {
+  border: 0;
+  color: #29346E;
+  background: transparent;
+  padding: 4px 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+#belief-prologue button.bp-skip:hover {
+  color: #DB6D8A;
+}
+
+/* INTRODUCTORY TEXT */
+
+#belief-prologue .bp-story,
+#belief-prologue .bp-final {
+  position: absolute;
+  inset: 75px 7% 85px;
+}
+
+#belief-prologue .bp-story {
+  z-index: 2;
+  pointer-events: none;
+}
+
+#belief-prologue .bp-kicker {
+  position: absolute;
+  left: 0;
+  top: 8%;
+  background: #F9D65E;
+  padding: 8px 14px;
+  transform: rotate(-2deg);
+  font-size: clamp(12px, 1.1vw, 16px);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+#belief-prologue .bp-story h2 {
+  position: absolute;
+  left: 0;
+  top: 17%;
+  margin: 0;
+  font-size: clamp(58px, 8.8vw, 140px);
+  font-weight: 700;
+  line-height: .91;
+  letter-spacing: -.045em;
+  text-shadow: 6px 6px #E0E5F3;
+}
+
+#belief-prologue .bp-story h2 em {
+  color: #F2A2AE;
+  font-style: normal;
+}
+
+#belief-prologue .bp-story h2 > span {
+  color: #F9C842;
+}
+
+#belief-prologue .bp-story-copy {
+  position: absolute;
+  left: 0;
+  bottom: 4%;
+  font-size: clamp(15px, 1.4vw, 21px);
+  line-height: 1.3;
+}
+
+/* SCATTERED QUESTIONS */
+
+#belief-prologue .bp-floating {
+  position: absolute;
+  display: inline-block;
+  font-size: clamp(11px, 1.2vw, 18px);
+  font-weight: 700;
+  padding: 8px 13px;
+  white-space: nowrap;
+}
+
+#belief-prologue .bp-f1 {
+  top: 15%;
+  right: 0;
+  background: #DDE4F5;
+  transform: rotate(3deg);
+}
+
+#belief-prologue .bp-f2 {
+  top: 54%;
+  right: 2%;
+  background: #F9D65E;
+  transform: rotate(-3deg);
+}
+
+#belief-prologue .bp-f3 {
+  bottom: 8%;
+  right: 5%;
+  background: #F2A2AE;
+  transform: rotate(2deg);
+}
+
+#belief-prologue .bp-f4 {
+  top: 3%;
+  right: 21%;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+/* PIXEL PARTICLES */
+
+#belief-prologue .bp-particles {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+/* THE FINAL BELIEF QUESTION */
+
+#belief-prologue .bp-final {
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+#belief-prologue .bp-final-kicker {
+  background: #F9D65E;
+  padding: 8px 13px;
+  font-weight: 700;
+  font-size: clamp(11px, 1vw, 14px);
+  letter-spacing: .8px;
+}
+
+#belief-prologue .bp-final h2 {
+  margin: 18px 0 12px;
+  font-size: clamp(34px, 5vw, 78px);
+  line-height: 1.04;
+  letter-spacing: -.035em;
+}
+
+#belief-prologue .bp-final h2 em {
+  color: #F2A2AE;
+  font-style: normal;
+}
+
+#belief-prologue .bp-final > p {
+  margin: 0 0 32px;
+  color: #52628D;
+  font-size: clamp(14px, 1.3vw, 19px);
+}
+
+/* THREE BELIEF CHOICES */
+
+#belief-prologue .bp-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  width: 100%;
+  max-width: 960px;
+}
+
+#belief-prologue .bp-choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  min-height: 128px;
+  padding: 17px;
+  border: 3px solid #29346E;
+  border-radius: 0;
+  background: #F7F5ED;
+  color: #29346E;
+  box-shadow: 6px 6px 0 #29346E;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease;
+}
+
+#belief-prologue .bp-choice:nth-child(1) {
+  background: #F9D65E;
+}
+
+#belief-prologue .bp-choice:nth-child(2) {
+  background: #E0E6F5;
+}
+
+#belief-prologue .bp-choice:nth-child(3) {
+  background: #F2A2AE;
+}
+
+#belief-prologue .bp-choice:not(:disabled):hover,
+#belief-prologue .bp-choice:not(:disabled):focus-visible {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 #29346E;
+  outline: none;
+}
+
+#belief-prologue .bp-choice:disabled {
+  cursor: default;
+}
+
+#belief-prologue .bp-choice .bp-num {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+#belief-prologue .bp-choice strong {
+  font-size: clamp(15px, 1.65vw, 23px);
+  letter-spacing: -.3px;
+}
+
+#belief-prologue .bp-choice .bp-arrow {
+  position: absolute;
+  top: 12px;
+  right: 13px;
+  font-size: 22px;
+}
+
+#belief-prologue .bp-final-foot {
+  margin-top: 31px;
+  font-size: 11px;
+  letter-spacing: 1.6px;
+}
+
+/* BELIEF-BASED MAP CAPTION */
+
+#world-map .bp-map-note {
+  position: absolute;
+  z-index: 15;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  max-width: 90%;
+  padding: 8px 13px;
+  background: #F9D65E;
+  color: #29346E;
+  font: 700 clamp(11px, 1.2vw, 15px)/1.3
+    'Pixelify Sans', monospace;
+  text-align: center;
+  box-shadow: 3px 3px 0 #29346E;
+}
+
+/* SMALLER SCREENS */
+
+@media (max-width: 750px) {
+  #belief-prologue .bp-top,
+  #belief-prologue .bp-bottom {
+    font-size: 10px;
+  }
+
+  #belief-prologue .bp-top span:last-child {
+    display: none;
+  }
+
+  #belief-prologue .bp-stage {
+    min-height: 450px;
+  }
+
+  #belief-prologue .bp-story,
+  #belief-prologue .bp-final {
+    inset: 72px 6% 86px;
+  }
+
+  #belief-prologue .bp-story h2 {
+    top: 20%;
+    font-size: clamp(48px, 11vw, 84px);
+    letter-spacing: -.03em;
+  }
+
+  #belief-prologue .bp-f1 {
+    top: 9%;
+    right: 0;
+  }
+
+  #belief-prologue .bp-f2 {
+    top: 66%;
+    right: 1%;
+  }
+
+  #belief-prologue .bp-f3 {
+    bottom: 0;
+  }
+
+  #belief-prologue .bp-f4 {
+    display: none;
+  }
+
+  #belief-prologue .bp-story-copy {
+    bottom: 12%;
+    font-size: 14px;
+  }
+
+  #belief-prologue .bp-choices {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    max-width: 470px;
+  }
+
+  #belief-prologue .bp-choice {
+    min-height: 58px;
+    padding: 10px 15px;
+    flex-direction: row;
+    align-items: center;
+    box-shadow: 3px 3px 0 #29346E;
+  }
+
+  #belief-prologue .bp-choice .bp-arrow {
+    position: static;
+  }
+
+  #belief-prologue .bp-final h2 {
+    font-size: clamp(30px, 7vw, 49px);
+  }
+
+  #belief-prologue .bp-final > p {
+    margin-bottom: 19px;
+  }
+
+  #belief-prologue .bp-final-foot {
+    margin-top: 23px;
+  }
+
+  #belief-prologue .bp-scroll-label {
+    font-size: 9px;
+  }
+
+  #belief-prologue .bp-bar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #belief-prologue .bp-choice {
+    transition: none;
+  }
+}
+
+/* ==========================================
+   ENDING / THE MEANING OF WHAT LIES BEYOND
+========================================== */
+
+#eye-ending .eye-center {
+  width: min(900px, 100%);
+  margin: 12px auto 22px;
+}
+
+#eye-ending .eye-center h2 {
+  max-width: 850px;
+  margin: 11px auto 8px;
+  font-size: clamp(28px, 4.3vw, 57px);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+
+#eye-ending .eye-kicker {
+  color: #6775A4;
+  font-size: 12px;
+  letter-spacing: 1.8px;
+}
+
+#eye-ending .eye-artwork {
+  width: min(560px, 90%);
+  margin: 0 auto;
+}
+
+#eye-ending .eye-message {
+  max-width: 760px;
+  margin: 12px auto 0;
+
+  color: #29346E;
+  font-size: clamp(16px, 1.8vw, 22px);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+#eye-ending .wlb-eye-final-question {
+  max-width: 730px;
+  margin: 18px auto 27px;
+  padding-top: 17px;
+
+  border-top: 3px solid #F2A2AE;
+
+  color: #29346E;
+  font-size: clamp(16px, 1.7vw, 23px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+
+  opacity: 0;
+  transform: translateY(12px);
+
+  transition:
+    opacity .6s ease 1s,
+    transform .6s ease 1s;
+}
+
+#eye-ending.complete .wlb-eye-final-question {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 680px) {
+  #eye-ending .eye-artwork {
+    width: min(450px, 100%);
+  }
+
+  #eye-ending .eye-message br {
+    display: none;
+  }
+
+  #eye-ending .wlb-eye-final-question {
+    margin: 14px auto 23px;
+  }
+}
+
+/* ============================================
+   REBIRTH — EDITORIAL LAYOUT REFINEMENT
+   Existing interactions stay unchanged.
+============================================ */
+
+#world-detail:has(.rb-active) .world-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+
+  padding: 46px 4.5% 75px;
+  min-height: 0;
+
+  background: #F7F5ED;
+  text-align: left;
+}
+
+#world-detail:has(.rb-active)
+.world-intro::before {
+  display: none !important;
+  content: none !important;
+}
+
+#world-detail:has(.rb-active)
+.world-intro > .small-title {
+  margin: 0 0 14px;
+  font-size: 13px;
+  letter-spacing: 2.5px;
+}
+
+#world-detail:has(.rb-active) #world-title {
+  align-self: flex-start;
+  margin: 0 0 30px;
+
+  font-size: clamp(64px, 8.4vw, 112px);
+  line-height: .98;
+  text-align: left;
+}
+
+#world-detail:has(.rb-active)
+.wlb-world-question {
+  flex: 0 0 auto;
+  align-self: flex-start;
+
+  width: min(780px, 100%);
+  max-width: 100%;
+  margin: 0 0 20px;
+  padding: 14px 0 15px 22px;
+
+  background: transparent;
+  border-left: 6px solid #F2A2AE;
+  box-shadow: none;
+  transform: none;
+
+  text-align: left;
+}
+
+#world-detail:has(.rb-active)
+.wlb-question-index {
+  font-size: 12px;
+  letter-spacing: 1.8px;
+}
+
+#world-detail:has(.rb-active)
+.wlb-question-text {
+  font-size: clamp(20px, 2.3vw, 30px);
+  line-height: 1.2;
+}
+
+#world-detail:has(.rb-active)
+.wlb-question-cue {
+  display: inline-block;
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+/* Keep the handheld, but give the page room
+   to breathe around it. */
+
+#world-detail:has(.rb-active)
+.world-artwork.rb-active {
+  flex: 0 0 auto;
+  align-self: flex-end;
+
+  width: min(1060px, 100%);
+  max-width: 100%;
+  min-width: 0;
+
+  margin: 15px 0 0 auto;
+}
+
+/* Remove excessive gaps below artwork */
+
+#world-detail:has(.rb-active)
+#world-description {
+  align-self: flex-start;
+  max-width: 680px;
+  margin: 30px 0 0;
+  line-height: 1.5;
+}
+
+/* Editorial note rather than another game label */
+
+#world-detail:has(.rb-active)
+.world-intro::after {
+  content: "A SECOND LIFE.\A THE SAME QUESTIONS.";
+
+  display: block;
+  align-self: flex-end;
+
+  margin: 28px 2% 0 0;
+  padding: 16px 22px;
+
+  background: #F2A2AE;
+  color: #29346E;
+
+  font-size: clamp(18px, 2.1vw, 28px);
+  line-height: 1.2;
+  white-space: pre-line;
+
+  transform: rotate(-2deg);
+}
+
+/* Narrow screens */
+
+@media (max-width: 750px) {
+  #world-detail:has(.rb-active) .world-intro {
+    padding: 35px 5% 65px;
+  }
+
+  #world-detail:has(.rb-active) #world-title {
+    font-size: clamp(48px, 11vw, 78px);
+    margin-bottom: 25px;
+  }
+
+  #world-detail:has(.rb-active)
+  .wlb-world-question {
+    width: 100%;
+    margin-bottom: 25px;
+  }
+
+  #world-detail:has(.rb-active)
+  .world-artwork.rb-active {
+    width: 100%;
+  }
+}
+
+/* ============================================
+   REBIRTH ARCHIVE — EDITORIAL REDESIGN
+============================================ */
+
+#world-detail .world-story.rb-archive-mode {
+  padding: 55px 5% 95px;
+  background: #101936;
+}
+
+#world-detail .rb-archive-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ARCHIVE HEADER */
+
+#world-detail .rb-archive-page .rb-archive-top {
+  background: transparent;
+  border: 0;
+  border-top: 2px solid #667CAC;
+  border-bottom: 2px solid #667CAC;
+
+  padding: 14px 4px;
+  margin-bottom: 28px;
+
+  color: #DCE4FF;
+  font-size: 12px;
+}
+
+/* YELLOW EDITORIAL COVER */
+
+#world-detail .rb-archive-page .rb-archive-banner {
+  margin: 0 0 40px;
+  padding: clamp(26px, 4vw, 55px);
+
+  background: #F9D65E;
+  border: 0;
+  box-shadow: 11px 11px 0 #334A82;
+}
+
+#world-detail .rb-archive-page
+.rb-archive-banner > p {
+  color: #29346E;
+  font-weight: 700;
+}
+
+#world-detail .rb-archive-page
+.rb-archive-banner h3 {
+  max-width: 1050px;
+  margin: 15px 0 32px;
+
+  color: #29346E;
+  font-size: clamp(37px, 5.3vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -.035em;
+}
+
+#world-detail .rb-archive-page
+.rb-archive-banner > span {
+  background: #29346E;
+  color: #F9D65E;
+  padding: 9px 14px;
+}
+
+/* ASYMMETRIC ARTICLE LAYOUT */
+
+#world-detail .rb-archive-page
+.rb-archive-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+
+  gap: 22px;
+  margin: 38px 0 55px;
+}
+
+#world-detail .rb-archive-page
+.rb-archive-record {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(23px, 3vw, 39px);
+
+  border: 0;
+  box-shadow: 7px 7px 0 #080E24;
+}
+
+/* RECORD 01: LARGER CREAM ARTICLE */
+
+#world-detail .rb-archive-page
+.rb-archive-record:nth-child(1) {
+  grid-column: 1 / 8;
+  background: #F7F5ED;
+}
+
+#world-detail .rb-archive-page
+.rb-archive-record:nth-child(1) > span,
+#world-detail .rb-archive-page
+.rb-archive-record:nth-child(1) h4,
+#world-detail .rb-archive-page
+.rb-archive-record:nth-child(1) p {
+  color: #29346E;
+}
+
+/* RECORD 02: BLUE-LAVENDER ARTICLE */
+
+#world-detail .rb-archive-page
+.rb-archive-record:nth-child(2) {
+  grid-column: 8 / -1;
+  background: #B8C6E4;
+}
+
+#world-detail .rb-archive-page
+.rb-archive-record:nth-child(2) > span,
+#world-detail .rb-archive-page
+.rb-archive-record:nth-child(2) h4,
+#world-detail .rb-archive-page
+.rb-archive-record:nth-child(2) p {
+  color: #29346E;
+}
+
+/* RECORD 03: INDENTED NAVY ARTICLE */
+
+#world-detail .rb-archive-page
+.rb-archive-record:nth-child(3) {
+  grid-column: 3 / 12;
+  background: #293F76;
+  border-left: 7px solid #F2A2AE;
+}
+
+#world-detail .rb-archive-page
+.rb-archive-record:nth-child(3) > span {
+  color: #F9D65E;
+}
+
+#world-detail .rb-archive-page
+.rb-archive-record:nth-child(3) h4 {
+  color: #FFFFFF;
+}
+
+#world-detail .rb-archive-page
+.rb-archive-record:nth-child(3) p {
+  color: #E2E8F9;
+}
+
+/* SHARED ARTICLE TYPOGRAPHY */
+
+#world-detail .rb-archive-page
+.rb-archive-record > span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+#world-detail .rb-archive-page
+.rb-archive-record h4 {
+  margin: 18px 0 22px;
+  font-size: clamp(22px, 2.4vw, 33px);
+  line-height: 1.16;
+}
+
+#world-detail .rb-archive-page
+.rb-archive-record p {
+  font-size: clamp(15px, 1.4vw, 19px);
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+/* FINAL THOUGHT */
+
+#world-detail .rb-archive-page
+.rb-archive-question {
+  margin: 50px 0 35px;
+  padding: 35px clamp(24px, 4vw, 55px);
+
+  background: #293F76;
+  border: 0;
+  border-left: 9px solid #F2A2AE;
+}
+
+#world-detail .rb-archive-page
+.rb-archive-question p {
+  max-width: 900px;
+  font-size: clamp(25px, 4.2vw, 54px);
+  line-height: 1.16;
+}
+
+/* FOOTER */
+
+#world-detail .rb-archive-page
+.rb-archive-bottom {
+  border: 0;
+  border-top: 2px solid #667CAC;
+  background: transparent;
+  padding: 24px 0 0;
+}
+
+/* RESPONSIVE ARCHIVE */
+
+@media (max-width: 800px) {
+  #world-detail .rb-archive-page
+  .rb-archive-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  #world-detail .rb-archive-page
+  .rb-archive-record:nth-child(1),
+  #world-detail .rb-archive-page
+  .rb-archive-record:nth-child(2),
+  #world-detail .rb-archive-page
+  .rb-archive-record:nth-child(3) {
+    grid-column: 1;
+  }
+
+  #world-detail .rb-archive-page
+  .rb-archive-banner {
+    padding: 25px 20px;
+  }
+}
+
+
+
+/* ================================================================
+   FINAL SITE DESIGN SYSTEM — SINGLE SOURCE OF TRUTH
+   Screen header: same cream editorial design in all six worlds.
+   Interactive pixel scenes: unchanged. The archive sections use
+   one normalized document structure, styled like REBIRTH / 001.
+   ================================================================ */
+
+#world-detail:has(.world-artwork:is(
+  .rb-active, .dv-active, .pl-on, .rc-active, .nt-active, .da-active
+)) {
+  background: #F7F5ED;
+}
+
+#world-detail:has(.world-artwork:is(
+  .rb-active, .dv-active, .pl-on, .rc-active, .nt-active, .da-active
+)) .world-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  min-height: 0;
+  padding: 46px 4.5% 75px;
+  background: #F7F5ED;
+  color: #29346E;
+  text-align: left;
+}
+
+#world-detail:has(.world-artwork:is(
+  .rb-active, .dv-active, .pl-on, .rc-active, .nt-active, .da-active
+)) .world-intro::before {
+  display: none;
+  content: none;
+}
+
+#world-detail:has(.world-artwork:is(
+  .rb-active, .dv-active, .pl-on, .rc-active, .nt-active, .da-active
+)) .world-intro > .small-title {
+  align-self: flex-start;
+  margin: 0 0 14px;
+  color: #536399;
+  font-size: 13px;
+  letter-spacing: 2.5px;
+}
+
+#world-detail:has(.world-artwork:is(
+  .rb-active, .dv-active, .pl-on, .rc-active, .nt-active, .da-active
+)) #world-title {
+  align-self: flex-start;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 30px;
+  color: #29346E;
+  font-size: clamp(64px, 8.4vw, 112px);
+  line-height: .98;
+  letter-spacing: -.035em;
+  text-align: left;
+  text-shadow: 5px 5px 0 #DDE4F3;
+  overflow-wrap: anywhere;
+}
+
+/* The question is integrated into the page, never a white card. */
+#world-detail .wlb-world-question {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: flex-start;
+  flex: 0 0 auto;
+  gap: 9px;
+  width: min(780px, 100%);
+  max-width: 100%;
+  margin: 0 0 20px;
+  padding: 14px 0 15px 22px;
+  background: transparent;
+  color: #29346E;
+  border: 0;
+  border-left: 6px solid #F2A2AE;
+  box-shadow: none;
+  transform: none;
+  text-align: left;
+}
+
+#world-detail .wlb-question-index {
+  color: #68749A;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+#world-detail .wlb-question-text {
+  color: #29346E;
+  font-size: clamp(20px, 2.3vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+#world-detail .wlb-question-cue {
+  display: inline-block;
+  max-width: 100%;
+  padding: 6px 9px;
+  background: #F9D65E;
+  color: #29346E;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Keep the different illustrated scenes and their controls intact. */
+#world-detail:has(.world-artwork:is(
+  .rb-active, .dv-active, .pl-on, .rc-active, .nt-active, .da-active
+)) .world-artwork {
+  flex: 0 0 auto;
+  align-self: flex-end;
+  box-sizing: border-box;
+  width: min(1060px, 100%);
+  max-width: 100%;
+  min-width: 0;
+  margin: 15px 0 0 auto;
+}
+
+#world-detail:has(.world-artwork:is(
+  .dv-active, .pl-on, .rc-active, .nt-active, .da-active
+)) .world-artwork {
+  padding: 0;
+  box-shadow: 8px 8px 0 #29346E, 15px 15px 0 #DCE3F1;
+}
+
+#world-detail:has(.world-artwork:is(
+  .rb-active, .dv-active, .pl-on, .rc-active, .nt-active, .da-active
+)) #world-description {
+  color: #526399;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+#world-detail:has(.world-artwork:is(
+  .dv-active, .pl-on, .rc-active, .nt-active, .da-active
+)) .world-intro::after {
+  display: block;
+  align-self: flex-end;
+  margin: 28px 2% 0 0;
+  padding: 16px 22px;
+  background: #F2A2AE;
+  color: #29346E;
+  white-space: pre-line;
+  font-size: clamp(18px, 2.1vw, 28px);
+  font-weight: 700;
+  line-height: 1.2;
+  transform: rotate(-2deg);
+}
+#world-detail:has(.dv-active) .world-intro::after {
+  content: "TRUTH / ORDER / JUSTICE";
+}
+#world-detail:has(.pl-on) .world-intro::after {
+  content: "ONE LIFE.\A MANY POSSIBILITIES.";
+}
+#world-detail:has(.rc-active) .world-intro::after {
+  content: "END / BEGIN / REPEAT";
+}
+#world-detail:has(.nt-active) .world-intro::after {
+  content: "WHAT REMAINS\A WHEN NOTHING REMAINS?";
+}
+#world-detail:has(.da-active) .world-intro::after {
+  content: "MEMORY SAVED.\A CONSCIOUSNESS UNKNOWN.";
+}
+
+/* Make dynamic scene buttons readable on desktop and compact layouts. */
+#world-detail :is(.dv-actions,.pl-actions,.rc-actions) button {
+  font-size: clamp(13px, 1.25vw, 17px);
+  padding: 9px 12px;
+}
+
+/* ---------------------------------------------------------------
+   WORLD ARCHIVE / 002–006
+   All five archives are normalized in script.js into the same
+   visible document structure as the existing REBIRTH archive.
+   No display:grid override is ever applied to hidden archives.
+   --------------------------------------------------------------- */
+
+#world-detail .world-story:is(
+  .dv-mode,.pl-mode,.rc-mode,.nt-mode,.da-mode
+) {
+  background: #101936;
+  border-top: 5px solid #F9D65E;
+  padding: 55px 5% 95px;
+}
+
+/* The ORIGINAL per-world display rules control the visibility.
+   Hidden archive content must never be made visible globally. */
+#world-detail .world-story .wlb-archive {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #FFFFFF;
+  text-align: left;
+  box-sizing: border-box;
+}
+#world-detail .world-story.dv-mode > .wlb-archive.dv-archive,
+#world-detail .world-story.pl-mode > .wlb-archive.pl-archive,
+#world-detail .world-story.rc-mode > .wlb-archive.rc-archive,
+#world-detail .world-story.nt-mode > .wlb-archive.nt-archive,
+#world-detail .world-story.da-mode > .wlb-archive.da-archive {
+  display: block;
+}
+#world-detail .world-story:not(.dv-mode) > .wlb-archive.dv-archive,
+#world-detail .world-story:not(.pl-mode) > .wlb-archive.pl-archive,
+#world-detail .world-story:not(.rc-mode) > .wlb-archive.rc-archive,
+#world-detail .world-story:not(.nt-mode) > .wlb-archive.nt-archive,
+#world-detail .world-story:not(.da-mode) > .wlb-archive.da-archive {
+  display: none;
+}
+
+/* Metadata row: identical to archive 001. */
+#world-detail .wlb-archive .wlb-archive-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 28px;
+  padding: 14px 4px;
+  border-top: 2px solid #667CAC;
+  border-bottom: 2px solid #667CAC;
+  color: #DCE4FF;
+  background: transparent;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+/* Large yellow archival headline, including actual original h3. */
+#world-detail .wlb-archive .wlb-archive-banner {
+  display: block;
+  padding: clamp(26px, 4vw, 55px);
+  margin: 0 0 42px;
+  background: #F9D65E;
+  border: 0;
+  box-shadow: 11px 11px 0 #344A82;
+}
+#world-detail .wlb-archive .wlb-banner-record {
+  margin: 0 0 18px;
+  color: #29346E;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+#world-detail .wlb-archive .wlb-archive-banner h3 {
+  margin: 12px 0 28px;
+  color: #29346E;
+  font-size: clamp(36px, 5.3vw, 72px);
+  line-height: 1.07;
+  letter-spacing: -.035em;
+  overflow-wrap: break-word;
+}
+#world-detail .wlb-archive .wlb-banner-status {
+  display: inline-block;
+  padding: 10px 14px;
+  background: #29346E;
+  color: #F9D65E;
+  font-size: clamp(11px, 1.2vw, 15px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* The two first records are columns; remaining records go below. */
+#world-detail .wlb-archive .wlb-archive-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+  margin: 38px 0 55px;
+}
+#world-detail .wlb-archive .wlb-archive-record {
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(23px, 3vw, 39px);
+  border: 0;
+  box-shadow: 7px 7px 0 #080E24;
+}
+#world-detail .wlb-archive .wlb-archive-record:nth-child(1) {
+  grid-column: 1 / 8;
+  background: #F7F5ED;
+  color: #29346E;
+}
+#world-detail .wlb-archive .wlb-archive-record:nth-child(2) {
+  grid-column: 8 / -1;
+  background: #B8C9EA;
+  color: #29346E;
+}
+#world-detail .wlb-archive .wlb-archive-record:nth-child(3) {
+  grid-column: 3 / 12;
+  background: #293F76;
+  color: #FFFFFF;
+  border-left: 7px solid #F2A2AE;
+}
+#world-detail .wlb-archive .wlb-archive-record:nth-child(4) {
+  grid-column: 1 / 9;
+  background: #F2A2AE;
+  color: #29346E;
+}
+#world-detail .wlb-archive .wlb-record-index {
+  margin: 0 0 18px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+#world-detail .wlb-archive .wlb-archive-record:nth-child(3) .wlb-record-index {
+  color: #F9D65E;
+}
+#world-detail .wlb-archive .wlb-archive-record p {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.65;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+#world-detail .wlb-archive .wlb-archive-question {
+  margin: 25px 0 35px;
+  padding: clamp(28px, 4vw, 48px);
+  background: #293F76;
+  color: #FFFFFF;
+  border: 0;
+  border-left: 9px solid #F2A2AE;
+  box-shadow: 7px 7px 0 #080E24;
+}
+#world-detail .wlb-archive .wlb-archive-question span {
+  display: block;
+  color: #F9D65E;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+}
+#world-detail .wlb-archive .wlb-archive-question p {
+  margin: 18px 0 0;
+  color: #FFFFFF;
+  font-size: clamp(25px, 4vw, 50px);
+  font-weight: 700;
+  line-height: 1.18;
+}
+#world-detail .wlb-archive .wlb-archive-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 24px 0 0;
+  border-top: 2px solid #667CAC;
+  color: #DCE4FF;
+  background: transparent;
+  font-size: 13px;
+}
+#world-detail .wlb-archive .wlb-archive-bottom button {
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 10px 16px;
+  color: #29346E;
+  background: #F9D65E;
+  border: 3px solid #FFFFFF;
+  box-shadow: 4px 4px 0 #080E24;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+#world-detail .wlb-archive .wlb-archive-bottom button:hover {
+  background: #F2A2AE;
+}
+
+@media (max-width: 800px) {
+  #world-detail .wlb-archive .wlb-archive-grid {
+    grid-template-columns: 1fr;
+  }
+  #world-detail .wlb-archive .wlb-archive-record:nth-child(n) {
+    grid-column: 1;
+  }
+}
+@media (max-width: 750px) {
+  #world-detail:has(.world-artwork:is(
+    .rb-active, .dv-active, .pl-on, .rc-active, .nt-active, .da-active
+  )) .world-intro {
+    padding: 35px 5% 65px;
+  }
+  #world-detail:has(.world-artwork:is(
+    .rb-active, .dv-active, .pl-on, .rc-active, .nt-active, .da-active
+  )) #world-title {
+    font-size: clamp(48px, 11vw, 78px);
+    margin-bottom: 25px;
+  }
+  #world-detail .wlb-world-question {
+    margin-bottom: 25px;
+  }
+  #world-detail:has(.world-artwork:is(
+    .rb-active, .dv-active, .pl-on, .rc-active, .nt-active, .da-active
+  )) .world-artwork {
+    width: 100%;
+  }
+  #world-detail .wlb-archive .wlb-archive-banner h3 {
+    font-size: clamp(31px, 7vw, 48px);
+  }
+  #world-detail .wlb-archive .wlb-archive-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
